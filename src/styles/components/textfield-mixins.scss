@@ -1,0 +1,140 @@
+// TextField Material Design 3 Mixins - Centralized Style Management
+// This file prevents style duplication across TextField variants
+
+@use "../../components/styles/core" as *;
+@use "sass:map";
+
+// Shared variables - single source of truth
+$textfield-transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+$textfield-border-radius: 4px;
+$textfield-border-radius-top: 4px 4px 0 0;
+$textfield-border-width: 1px;
+
+// Color system map - prevents color duplication
+$textfield-colors: (
+  // Surface colors
+  background: var(--md-sys-color-surface-container-highest),
+  background-hover: var(--md-sys-color-on-surface),
+  
+  // Border colors
+  border: var(--md-sys-color-outline),
+  border-hover: var(--md-sys-color-on-surface),
+  border-focused: var(--md-sys-color-primary),
+  border-error: var(--md-sys-color-error),
+  
+  // Text colors
+  text: var(--md-sys-color-on-surface),
+  text-placeholder: var(--md-sys-color-on-surface-variant),
+  text-label: var(--md-sys-color-on-surface-variant),
+  text-label-focused: var(--md-sys-color-primary),
+  text-label-error: var(--md-sys-color-error),
+);
+
+// Helper function to get color - prevents typos and ensures consistency
+@function get-textfield-color($key) {
+  @return map.get($textfield-colors, $key);
+}
+
+// Mixin: Base border styling - reusable for all variants
+@mixin textfield-border-base($variant) {
+  transition: $textfield-transition;
+  
+  @if $variant == 'outlined' {
+    border: $textfield-border-width solid get-textfield-color(border);
+    border-radius: $textfield-border-radius;
+    background-color: transparent;
+  } @else if $variant == 'filled' {
+    border: none;
+    border-bottom: $textfield-border-width solid get-textfield-color(border);
+    border-radius: $textfield-border-radius-top;
+    background-color: get-textfield-color(background);
+  } @else if $variant == 'standard' {
+    border: none;
+    border-bottom: $textfield-border-width solid get-textfield-color(border);
+    border-radius: 0;
+    background-color: transparent;
+  }
+}
+
+// Mixin: Hover states - reusable
+@mixin textfield-hover($variant) {
+  &:hover:not(.textField--disabled &) {
+    @if $variant == 'outlined' {
+      border-color: get-textfield-color(border-hover);
+    } @else if $variant == 'filled' {
+      background-color: get-textfield-color(background-hover);
+      border-bottom-color: get-textfield-color(border-hover);
+    } @else if $variant == 'standard' {
+      border-bottom-color: get-textfield-color(border-hover);
+    }
+  }
+}
+
+// Mixin: Focus states - reusable
+@mixin textfield-focus($variant) {
+  @if $variant == 'outlined' {
+    border-color: get-textfield-color(border-focused);
+    box-shadow: 0 0 0 1px get-textfield-color(border-focused);
+  } @else {
+    border-bottom-color: get-textfield-color(border-focused);
+    box-shadow: 0 1px 0 0 get-textfield-color(border-focused);
+  }
+}
+
+// Mixin: Error states - reusable
+@mixin textfield-error($variant) {
+  @if $variant == 'outlined' {
+    border-color: get-textfield-color(border-error);
+  } @else {
+    border-bottom-color: get-textfield-color(border-error);
+  }
+}
+
+// Mixin: Complete variant styling - combines all states
+@mixin textfield-variant($variant) {
+  @include textfield-border-base($variant);
+  @include textfield-hover($variant);
+  
+  .textField--focused & {
+    @include textfield-focus($variant);
+  }
+  
+  .textField--error & {
+    @include textfield-error($variant);
+  }
+}
+
+// Mixin: Label colors - centralized color management
+@mixin textfield-label-colors() {
+  color: get-textfield-color(text-label);
+  
+  .textField--focused & {
+    color: get-textfield-color(text-label-focused);
+  }
+
+  .textField--error & {
+    color: get-textfield-color(text-label-error);
+  }
+}
+
+// Mixin: Icon styling - standardized sizes
+@mixin textfield-icon($size: medium) {
+  $icon-sizes: (
+    small: 16px,
+    medium: 20px,
+    large: 24px,
+  );
+  
+  svg {
+    width: map.get($icon-sizes, $size);
+    height: map.get($icon-sizes, $size);
+    fill: currentColor;
+  }
+}
+
+// Mixin: Disabled state - standardized across all variants
+@mixin textfield-disabled() {
+  opacity: 0.38;
+  pointer-events: none;
+  cursor: not-allowed;
+}

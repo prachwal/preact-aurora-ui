@@ -194,6 +194,12 @@ export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Text
         'text-lg': size === 'large',
       },
       
+      // Calculated padding for label symmetry - Material Design 3 optimized
+      {
+        'pt-3 pb-2': label && (focused || hasValue || placeholder), // 12px top, 8px bottom - calculated for floating label
+        'py-3': !label || !(focused || hasValue || placeholder),    // 12px all around when no floating label
+      },
+      
       // Complex input behavior - keep in SCSS
       styles.input,
       { [styles['input--multiline']]: multiline }
@@ -277,13 +283,30 @@ export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Text
                   // Base label styles with Tailwind
                   'absolute left-md text-md-on-surface-variant',
                   'transition-all duration-200 pointer-events-none',
-                  'origin-left transform-gpu',
+                  'origin-top-left transform-gpu',
+                  
+                  // Background for outlined variant to cover border
+                  {
+                    'bg-md-surface px-1': (focused || hasValue || placeholder) && variant === 'outlined',
+                  },
                   
                   // Dynamic sizing based on field size
                   {
                     'text-sm': size === 'small',
                     'text-base': size === 'medium',
                     'text-lg': size === 'large',
+                  },
+                  
+                  // Dynamic positioning - floating or not
+                  {
+                    'top-1/2 -translate-y-1/2': !(focused || hasValue || placeholder),
+                    'top-0 -translate-y-1/2 scale-75': focused || hasValue || placeholder, // Back to top-0 for outlined
+                  },
+                  
+                  // Color states
+                  {
+                    'text-md-primary': focused && !error,
+                    'text-md-error': error,
                   },
                   
                   // Complex label animations and positioning - keep in SCSS

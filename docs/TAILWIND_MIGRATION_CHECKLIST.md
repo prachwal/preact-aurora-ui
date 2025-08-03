@@ -1,21 +1,182 @@
-# Migracja do Tailwind CSS 3 - Plan i Checklist
+# Migracja do Tailwind CSS 3 - Nowy Plan (Dependency-First)
+
+## 🔄 REORGANIZACJA STRATEGII MIGRACJI
+
+**Aktualizacja**: Plan migracji został zreorganizowany na podstawie analizy zależności stylów globalnych. Poprzednie podejście (migracja po typach komponentów) zostało zastąpione podejściem **dependency-first** minimalizującym ryzyko breaking changes.
+
+📊 **Pełna analiza**: `docs/global-styles-optimization.ipynb`
 
 ## 📋 Analiza obecnego stanu SCSS
 
 Projekt **preact-aurora-ui** wykorzystuje obecnie rozbudowany system SCSS z Material Design 3. Zidentyfikowano **122 pliki SCSS** które wymagają migracji do Tailwind CSS 3.
 
-## 🎯 Strategia migracji
+## 🚀 NOWA STRATEGIA: Dependency-First Migration
 
-### Etap 1: Konfiguracja Tailwind CSS ✅
+### ✅ Etap 0: Konfiguracja Tailwind CSS (ZAKOŃCZONE)
 - [x] Zainstalowane paczki: `tailwindcss@^3`, `autoprefixer`, `postcss`
 - [x] Utworzono `postcss.config.js`
 - [x] Zaktualizowano `tailwind.config.js` z ścieżkami content
 - [x] Dodano `src/index.css` z dyrektywami Tailwind
 - [x] Zintegrowano z Vite w `vite.config.ts`
 
-### Etap 2: Analiza plików do migracji
+### 🔥 FAZA 1: Global Styles Foundation (Tydzień 1) - KRYTYCZNA
+**Priorytet**: EXTREME | **Status**: GOTOWE DO ROZPOCZĘCIA | **Ryzyko**: Wszystkie komponenty zależą od tego
 
-## 📁 Struktura plików SCSS (122 pliki)
+#### Zadania:
+- [ ] **Backup projektu**: `Copy-Item "src\styles" "src\styles-backup" -Recurse`
+- [ ] **Migracja global.scss** → `@tailwind base` + `@layer base`
+- [ ] **Zachowanie MD3 tokens**: Wszystkie `--md-sys-color-*` custom properties
+- [ ] **Aktualizacja tailwind.config.js**: Kompletne mapowanie MD3 tokenów
+- [ ] **Test theme switching**: Weryfikacja light/dark mode
+
+#### Pliki do migracji w Fazie 1:
+```
+src/components/styles/
+├── global.scss        → @tailwind base + custom base styles
+├── base.scss          → @layer base (HTML/body defaults)
+├── colors-extended.scss → preserved CSS custom properties
+└── core.scss          → @tailwind directives
+```
+
+### 🎨 FAZA 2: Design System Tokens (Tydzień 2) - WYSOKIE
+**Priorytet**: HIGH | **Status**: ZABLOKOWANE do Fazy 1 | **Ryzyko**: 85% komponentów używa
+
+#### Zadania:
+- [ ] **Migracja typography.scss** → font-* utilities w config
+- [ ] **Migracja spacing.scss** → space-* utilities w config  
+- [ ] **Migracja elevation.scss** → shadow-md-* utilities
+- [ ] **Aktualizacja mixins-enhanced.scss** → @apply patterns
+- [ ] **Utworzenie @layer components** dla wspólnych wzorców
+
+### 🧩 FAZA 3: Component Patterns (Tydzień 3) - ŚREDNIE
+**Priorytet**: MEDIUM | **Status**: CZĘŚCIOWO ROZPOCZĘTE | **Ryzyko**: Per-komponent
+
+#### Zadania:
+- [x] **Button patterns** → `@layer components` (ZAKOŃCZONE)
+- [x] **TextField patterns** → centralized mixins (ZAKOŃCZONE)
+- [ ] **Form validation patterns** → @layer components
+- [ ] **Migracja component-specific mixins**
+- [ ] **Aktualizacja cn() utility usage**
+
+### 🏗️ FAZA 4: Advanced Components (Tydzień 4) - ŚREDNIE
+**Priorytet**: MEDIUM | **Status**: GOTOWE po Fazie 2 | **Ryzyko**: Niskie
+
+#### Zadania:
+- [ ] **Layout-specific styles** (Header, Grid, DocsLayout)
+- [ ] **Navigation patterns** (Menu, Tabs, Breadcrumb)
+- [ ] **Responsive utilities** optimization
+- [ ] **Grid systems** optimization
+
+### ⚡ FAZA 5: Optimization & Polish (Tydzień 5) - NISKIE
+**Priorytet**: LOW | **Status**: FINALNA FAZA | **Ryzyko**: Minimalne
+
+#### Zadania:
+- [ ] **Bundle size analysis** i optymalizacja
+- [ ] **Usunięcie nieużywanych SCSS**
+- [ ] **Performance testing**
+- [ ] **Aktualizacja dokumentacji**
+- [ ] **Weryfikacja zakończenia migracji**
+
+## 📊 OBECNY STATUS PROJEKTU
+
+### ✅ ZAKOŃCZONE:
+- Button component Tailwind migration
+- TextField padding optimization
+- SCSS deprecation warnings fixed (map.get syntax)
+- Centralized textfield-mixins.scss system
+
+### 🔄 W TRAKCIE:
+- Global styles analysis (global-styles-optimization.ipynb)
+- TextField complete migration  
+- Migration plan reorganization
+
+### ⛔ ZABLOKOWANE:
+- Wszystkie prace Fazy 2+ (czekają na global styles)
+- Component pattern extraction
+- Design token migration
+
+## 🎯 NASTĘPNE KROKI (Kolejność Priorytetowa)
+
+1. 🔥 **NATYCHMIASTOWE**: Zakończenie analizy global styles (notebook)
+2. 🔥 **KRYTYCZNE**: Aktualizacja planu migracji (ten dokument)
+3. ⚠️ **PILNE**: Backup całego SCSS przed globalną migracją
+4. 📋 **PLANOWANIE**: Utworzenie szczegółowego planu Fazy 1
+5. 🧪 **TESTOWANIE**: Weryfikacja theme switching po globalnych zmianach
+
+## 🏗️ ARCHITEKTURA: Stara vs Nowa Strategia
+
+### ❌ Stare Podejście (Component-Type Based)
+```
+Milestone 1: Layout Components (Grid, Header, Content)
+Milestone 2: Form Components (Button, TextField, Select)  
+Milestone 3: Navigation Components (Menu, Tabs, Breadcrumb)
+```
+**Problem**: Każda faza wymaga duplikowania obsługi globalnych stylów
+
+### ✅ Nowe Podejście (Dependency-First)
+```
+Phase 1: Global Styles Foundation (Week 1)
+Phase 2: Design System Tokens (Week 2)  
+Phase 3: Component Patterns (Week 3-4)
+Phase 4: Component Variants (Week 5-6)
+```
+**Korzyści**: Pojedyncza migracja globalnych stylów, redukcja ryzyka, optymalizacja od dnia 1
+
+## 📊 ANALIZA ZALEŻNOŚCI STYLÓW
+
+### Wzorce Migracji:
+
+#### Pattern 1: SCSS → Tailwind Config Mapping
+```scss
+// OLD: src/styles/colors.scss
+$primary: var(--md-sys-color-primary);
+
+// NEW: tailwind.config.js
+colors: {
+  'md-primary': 'var(--md-sys-color-primary)',
+}
+```
+
+#### Pattern 2: Mixin → @apply Pattern
+```scss
+// OLD: SCSS Mixin
+@mixin surface-container {
+  background-color: var(--md-sys-color-surface);
+}
+
+// NEW: @layer components
+@layer components {
+  .surface-container {
+    @apply bg-md-surface text-md-on-surface;
+  }
+}
+```
+
+#### Pattern 3: Complex Logic Preservation
+```scss
+// PRESERVE: Complex animations and theme logic
+@keyframes md-ripple {
+  from { transform: scale(0); opacity: 0.6; }
+  to { transform: scale(4); opacity: 0; }
+}
+```
+
+## 📈 METRYKI SUKCESU
+
+### Kryteria Sukcesu Fazy 1:
+- [ ] Wszystkie komponenty renderują identycznie po globalnej migracji
+- [ ] Theme switching działa perfekcyjnie (light/dark)
+- [ ] Brak błędów kompilacji SCSS
+- [ ] Tailwind IntelliSense działa dla MD3 tokenów
+- [ ] Bundle size zmniejszony o szacowane 15-20%
+
+### Całościowy Sukces Projektu:
+- **Performance**: 30% redukcja rozmiaru CSS bundle
+- **Maintainability**: 50% redukcja custom CSS
+- **Developer Experience**: Natychmiastowe sugestie utilities
+- **Consistency**: 100% zgodność z MD3 design system
+
+## 📁 Struktura plików SCSS (122 pliki) - LEGACY REFERENCE
 
 ### 🎨 Pliki systemowe stylów (14 plików)
 | Plik | Typ | Priorytet | Opis migracji |

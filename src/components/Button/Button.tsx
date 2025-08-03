@@ -106,11 +106,11 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
         // Filled (Primary)
         'bg-md-primary text-md-on-primary shadow-md-1 hover:bg-md-primary/90 hover:shadow-md-2 active:shadow-md-1 active:translate-y-px': variant === 'filled',
         
-        // Outlined
+        // Outlined - fixed border visibility
         'bg-transparent text-md-primary border border-md-outline hover:bg-md-primary/10 hover:border-md-primary active:bg-md-primary/20': variant === 'outlined',
         
-        // Text
-        'bg-transparent text-md-primary px-sm hover:bg-md-primary/10 active:bg-md-primary/20': variant === 'text',
+        // Text - improved visibility
+        'bg-transparent text-md-primary hover:bg-md-primary/10 active:bg-md-primary/20': variant === 'text',
         
         // Elevated
         'bg-md-surface text-md-primary shadow-md-1 hover:shadow-md-2 hover:bg-md-surface/95 active:shadow-md-1': variant === 'elevated',

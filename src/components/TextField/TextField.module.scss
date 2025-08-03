@@ -1,0 +1,98 @@
+@use "../../styles/components/textfield-mixins" as textfield;
+
+// Base TextField - wykorzystuje centralny system
+.textField {
+  transition: textfield.$textfield-transition;
+  --textfield-label-color: #{textfield.get-textfield-color(border)};
+  
+  &--disabled {
+    @include textfield.textfield-disabled();
+  }
+}
+
+// Input container - wykorzystuje mixiny (bez duplikacji)
+.inputContainer {
+  // Wszystkie warianty używają centralnych mixinów
+  .textField--outlined & {
+    @include textfield.textfield-variant('outlined');
+  }
+  
+  .textField--filled & {
+    @include textfield.textfield-variant('filled');
+  }
+
+  .textField--standard & {
+    @include textfield.textfield-variant('standard');
+  }
+}
+
+// Input wrapper - minimalne pozycjonowanie
+.inputWrapper {
+  position: relative;
+}
+
+// Label - wykorzystuje centralne kolory
+.label {
+  @include textfield.textfield-label-colors();
+  
+  &--floating {
+    .textField--error & {
+      color: textfield.get-textfield-color(text-label-error);
+    }
+  }
+}
+
+// Required indicator - wykorzystuje centralny kolor
+.requiredIndicator {
+  color: textfield.get-textfield-color(border-error);
+}
+
+// Input element - minimalne style
+.input {
+  position: relative;
+  z-index: 2;
+
+  &--multiline {
+    resize: vertical;
+    min-height: 1.2em;
+  }
+}
+
+// Icons - wykorzystują centralne rozmiary
+.startIcon {
+  @include textfield.textfield-icon(medium);
+}
+
+.iconWrapper {
+  @include textfield.textfield-icon(medium);
+}
+
+// Clear button - zoptymalizowany
+.clearButton {
+  border-radius: 50%;
+  transition: textfield.$textfield-transition;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+  }
+
+  @include textfield.textfield-icon(small);
+}
+
+// Multiline variant - minimalne nadpisania
+.textField--multiline {
+  .inputContainer {
+    align-items: flex-start;
+  }
+
+  .inputWrapper {
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-md);
+  }
+
+  .input {
+    min-height: 1.5em;
+    padding-top: var(--space-sm);
+    padding-bottom: var(--space-sm);
+  }
+}
