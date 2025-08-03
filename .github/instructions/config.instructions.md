@@ -307,6 +307,12 @@ describe('ComponentName', () => {
 
 ## 🔧 Development Environment
 
+### Operating System & Shell:
+- **OS**: Windows 11
+- **Shell**: PowerShell 5.1+ (Windows PowerShell)
+- **Terminal Commands**: Use PowerShell syntax for all terminal operations
+- **File Paths**: Use Windows-style paths (`c:\Users\...`) but respect cross-platform compatibility
+
 ### Required Tools:
 - **Node.js**: 18+ (LTS recommended)
 - **Package Manager**: npm (used in project)
@@ -325,6 +331,20 @@ npm run test:ui      # Vitest UI mode
 npm run storybook    # Storybook development
 npm run lint         # ESLint check
 npm run type-check   # TypeScript check
+```
+
+### PowerShell Commands:
+```powershell
+# File operations
+Remove-Item "path\to\file" -Force
+Move-Item "source\path" "dest\path"
+Copy-Item "source\path" "dest\path"
+
+# Multiple commands on one line (use semicolon)
+npm run build; npm run preview
+
+# Directory navigation
+Set-Location "c:\Users\PRachwal\code\preact-aurora-ui"
 ```
 
 ### Development Server:
@@ -385,7 +405,48 @@ npm run type-check   # TypeScript check
 - **Border colors**: `border-md-outline`, `border-md-outline-variant`
 - **Automatic switching**: CSS custom properties handle theme changes
 
-## 📚 Documentation
+## � Project Organization
+
+### File Structure Guidelines:
+- **Documentation files**: All checklists and implementation docs belong in `docs/` folder (not project root)
+- **Component structure**: Each component in `src/components/ComponentName/` with consistent file organization
+- **Example**: `docs/DASHBOARD_CHECKLIST.md`, `docs/TAILWIND_MIGRATION_CHECKLIST.md`
+
+### Legacy SCSS Guidelines (Pre-Migration):
+
+**Note**: These guidelines apply to components not yet migrated to Tailwind. Post-migration components follow the hybrid approach documented above.
+
+#### SCSS Module Structure:
+```scss
+@use "../styles/core.scss" as *;
+
+// Local variables based on global custom properties
+$component-bg: var(--md-sys-color-primary);
+$component-bg-hover: var(--md-sys-color-primary-container);
+$component-text: var(--md-sys-color-on-primary);
+$component-radius: 4px;
+$component-padding: var(--space-sm) var(--space-lg);
+```
+
+#### Component File Organization:
+```
+src/components/ComponentName/
+├── ComponentName.tsx          # Main component (TSX + TypeScript)
+├── ComponentName.module.scss  # SCSS Module with @use imports
+├── ComponentName.test.tsx     # Unit tests (Vitest + Testing Library)  
+├── ComponentName.stories.tsx  # Storybook documentation
+├── types.ts                   # TypeScript interfaces
+├── hooks.ts                   # Custom hooks (if needed)
+└── index.ts                   # Component exports
+```
+
+#### Global Style Variables:
+- **Colors**: `src/styles/colors.scss`
+- **Typography**: `src/styles/typography.scss` 
+- **Spacing**: `src/styles/spacing.scss`
+- **Theme switching**: CSS custom properties on `:root` and `[data-theme='dark']`
+
+## �📚 Documentation
 
 ### Storybook:
 - **Component stories**: Document all variants and states
@@ -400,4 +461,5 @@ npm run type-check   # TypeScript check
 ---
 
 *Last updated: August 3, 2025*
-*Migration status: Milestone 2 (Form Components) - 50% Complete*
+*Migration status: Milestone 2 (Form Components) - 75% Complete*
+*Development Environment: Windows 11 + PowerShell*
