@@ -3,6 +3,7 @@ import type { JSX } from 'preact/jsx-runtime';
 
 import { Button } from '../../components/Button';
 import { Switch } from '../../components/Switch';
+import { TextField } from '../../components/TextField';
 import { DocsLayout } from '../../components/DocsLayout';
 import { cn } from '../../utils/classNames';
 import styles from './DocsHomepage.module.scss';
@@ -214,6 +215,66 @@ export function DocsHomepage({
           <Switch label="Medium Switch" size="medium" />
           <Switch label="Large Switch" size="large" defaultChecked />
           <Switch label="Disabled Switch" disabled />
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg mt-lg">
+          <TextField 
+            label="Outlined TextField" 
+            variant="outlined" 
+            placeholder="Enter text..." 
+            helperText="This is a helper text"
+          />
+          <TextField 
+            label="Filled TextField" 
+            variant="filled" 
+            placeholder="Filled variant"
+          />
+          <TextField 
+            label="Standard TextField" 
+            variant="standard" 
+            placeholder="Standard variant"
+          />
+          <TextField 
+            label="Required Field" 
+            variant="outlined" 
+            required 
+            placeholder="This field is required"
+          />
+          <TextField 
+            label="Error State" 
+            variant="outlined" 
+            error 
+            value="Invalid input"
+            helperText="This field has an error"
+          />
+          <TextField 
+            label="With Icons" 
+            variant="outlined" 
+            startIcon={<span>🔍</span>}
+            endIcon={<span>👁️</span>}
+            placeholder="Search with icons"
+          />
+          <TextField 
+            label="Clearable Field" 
+            variant="outlined" 
+            clearable 
+            defaultValue="Clear me"
+            placeholder="Clearable input"
+          />
+          <TextField 
+            label="Character Count" 
+            variant="outlined" 
+            maxLength={50}
+            showCharacterCount
+            placeholder="Type up to 50 characters"
+          />
+          <TextField 
+            label="Multiline TextField" 
+            variant="outlined" 
+            multiline 
+            rows={3}
+            placeholder="Enter multiple lines..."
+            helperText="This is a textarea"
+          />
         </div>
       </section>
 

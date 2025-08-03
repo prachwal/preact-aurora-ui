@@ -2,6 +2,7 @@ import { forwardRef } from 'preact/compat';
 import { useState, useEffect, useCallback, useId } from 'preact/hooks';
 
 import type { TextFieldProps } from './types';
+import { cn } from '../../utils/classNames';
 import styles from './TextField.module.scss';
 
 const ClearIcon = () => (
@@ -148,29 +149,55 @@ export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Text
       }
     }, [currentValue, multiline, minRows, maxRows, ref]);
 
-    // CSS classes
-    const rootClassName = [
+    // CSS classes with Tailwind + hybrid SCSS
+    const rootClassName = cn(
+      // Base styles with Tailwind
+      'relative flex flex-col font-system transition-all duration-200',
+      
+      // Full width
+      { 'w-full': fullWidth },
+      
+      // Disabled state
+      { 'opacity-[0.38] pointer-events-none': disabled },
+      
+      // Complex animations and theming - keep in SCSS
       styles.textField,
       styles[`textField--${variant}`],
       styles[`textField--${size}`],
-      fullWidth ? styles['textField--fullWidth'] : '',
-      focused ? styles['textField--focused'] : '',
-      error ? styles['textField--error'] : '',
-      disabled ? styles['textField--disabled'] : '',
-      hasValue ? styles['textField--hasValue'] : '',
-      multiline ? styles['textField--multiline'] : '',
-      startIcon ? styles['textField--withStartIcon'] : '',
-      endIcon || clearable ? styles['textField--withEndIcon'] : '',
-      isOverLimit ? styles['textField--overLimit'] : '',
-      label ? styles['textField--withLabel'] : '',
-      className,
-    ]
-      .filter(Boolean)
-      .join(' ');
+      
+      // State classes for SCSS
+      {
+        [styles['textField--focused']]: focused,
+        [styles['textField--error']]: error,
+        [styles['textField--hasValue']]: hasValue,
+        [styles['textField--multiline']]: multiline,
+        [styles['textField--withStartIcon']]: startIcon,
+        [styles['textField--withEndIcon']]: endIcon || clearable,
+        [styles['textField--overLimit']]: isOverLimit,
+        [styles['textField--withLabel']]: label,
+      },
+      
+      className
+    );
 
-    const inputClassName = [styles.input, multiline ? styles['input--multiline'] : '']
-      .filter(Boolean)
-      .join(' ');
+    const inputClassName = cn(
+      // Base input styles with Tailwind
+      'w-full bg-transparent border-none outline-none',
+      'text-md-on-surface placeholder:text-md-on-surface-variant',
+      'disabled:cursor-not-allowed',
+      
+      // Font and sizing with Tailwind
+      'font-system leading-normal tracking-normal',
+      {
+        'text-sm': size === 'small',
+        'text-base': size === 'medium', 
+        'text-lg': size === 'large',
+      },
+      
+      // Complex input behavior - keep in SCSS
+      styles.input,
+      { [styles['input--multiline']]: multiline }
+    );
 
     // Common input props
     const inputProps = {
@@ -205,26 +232,77 @@ export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Text
     return (
       <div className={rootClassName}>
         {/* Input container with background and border */}
-        <div className={styles.inputContainer}>
+        <div className={cn(
+          // Base container styles with Tailwind
+          'relative flex items-center transition-all duration-200',
+          
+          // Size-based heights
+          {
+            'min-h-[40px]': size === 'small',
+            'min-h-[48px]': size === 'medium',
+            'min-h-[56px]': size === 'large',
+          },
+          
+          // Complex theming and animations - keep in SCSS
+          styles.inputContainer
+        )}>
           {/* Start icon */}
-          {startIcon && <div className={styles.startIcon}>{startIcon}</div>}
+          {startIcon && (
+            <div className={cn(
+              // Base icon styles with Tailwind
+              'flex items-center justify-center text-md-on-surface-variant',
+              'px-sm',
+              
+              // Complex positioning - keep in SCSS
+              styles.startIcon
+            )}>
+              {startIcon}
+            </div>
+          )}
 
           {/* Input field wrapper */}
-          <div className={styles.inputWrapper}>
+          <div className={cn(
+            // Base wrapper styles with Tailwind
+            'relative flex-1 flex flex-col justify-center',
+            'px-md',
+            
+            // Complex layout logic - keep in SCSS
+            styles.inputWrapper
+          )}>
             {/* Label */}
             {label && (
               <label
                 htmlFor={inputId}
-                className={[
+                className={cn(
+                  // Base label styles with Tailwind
+                  'absolute left-md text-md-on-surface-variant',
+                  'transition-all duration-200 pointer-events-none',
+                  'origin-left transform-gpu',
+                  
+                  // Dynamic sizing based on field size
+                  {
+                    'text-sm': size === 'small',
+                    'text-base': size === 'medium',
+                    'text-lg': size === 'large',
+                  },
+                  
+                  // Complex label animations and positioning - keep in SCSS
                   styles.label,
-                  focused || hasValue || placeholder ? styles['label--floating'] : '',
-                  required ? styles['label--required'] : '',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
+                  {
+                    [styles['label--floating']]: focused || hasValue || placeholder,
+                    [styles['label--required']]: required,
+                  }
+                )}
               >
                 {label}
-                {required && <span className={styles.requiredIndicator}>*</span>}
+                {required && (
+                  <span className={cn(
+                    'text-md-error ml-1',
+                    styles.requiredIndicator
+                  )}>
+                    *
+                  </span>
+                )}
               </label>
             )}
 
@@ -234,11 +312,29 @@ export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Text
 
           {/* End icon and clear button */}
           {(endIcon || clearable) && (
-            <div className={styles.endIcon}>
+            <div className={cn(
+              // Base end icon container with Tailwind
+              'flex items-center justify-center',
+              'px-sm text-md-on-surface-variant',
+              
+              // Complex positioning - keep in SCSS
+              styles.endIcon
+            )}>
               {clearable && hasValue && !disabled && !readOnly && (
                 <button
                   type="button"
-                  className={styles.clearButton}
+                  className={cn(
+                    // Base button styles with Tailwind
+                    'inline-flex items-center justify-center',
+                    'w-6 h-6 rounded-full',
+                    'text-md-on-surface-variant hover:text-md-on-surface',
+                    'hover:bg-md-on-surface/10',
+                    'transition-colors duration-200',
+                    'focus-visible:outline-2 focus-visible:outline-md-primary',
+                    
+                    // Complex button behavior - keep in SCSS
+                    styles.clearButton
+                  )}
                   onClick={handleClear}
                   aria-label="Clear input"
                   tabIndex={-1}
@@ -246,20 +342,42 @@ export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Text
                   <ClearIcon />
                 </button>
               )}
-              {endIcon && <div className={styles.iconWrapper}>{endIcon}</div>}
+              {endIcon && (
+                <div className={cn(
+                  'flex items-center justify-center',
+                  styles.iconWrapper
+                )}>
+                  {endIcon}
+                </div>
+              )}
             </div>
           )}
         </div>
 
         {/* Helper text and character count */}
         {(helperText || showCharacterCount) && (
-          <div className={styles.supportingText}>
+          <div className={cn(
+            // Base supporting text styles with Tailwind
+            'flex justify-between items-start mt-xs px-md',
+            'text-sm leading-tight',
+            
+            // Complex layout - keep in SCSS
+            styles.supportingText
+          )}>
             {helperText && (
               <div
                 id={helperTextId}
-                className={[styles.helperText, error ? styles['helperText--error'] : '']
-                  .filter(Boolean)
-                  .join(' ')}
+                className={cn(
+                  // Base helper text styles with Tailwind
+                  'flex-1 text-md-on-surface-variant',
+                  
+                  // Error state
+                  { 'text-md-error': error },
+                  
+                  // Complex theming - keep in SCSS
+                  styles.helperText,
+                  { [styles['helperText--error']]: error }
+                )}
               >
                 {helperText}
               </div>
@@ -268,12 +386,18 @@ export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Text
             {showCharacterCount && (
               <div
                 id={characterCountId}
-                className={[
+                className={cn(
+                  // Base character count styles with Tailwind
+                  'ml-md text-md-on-surface-variant text-right',
+                  'flex-shrink-0',
+                  
+                  // Over limit state
+                  { 'text-md-error': isOverLimit },
+                  
+                  // Complex behavior - keep in SCSS
                   styles.characterCount,
-                  isOverLimit ? styles['characterCount--overLimit'] : '',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
+                  { [styles['characterCount--overLimit']]: isOverLimit }
+                )}
               >
                 {maxLength ? `${characterCount}/${maxLength}` : characterCount}
               </div>

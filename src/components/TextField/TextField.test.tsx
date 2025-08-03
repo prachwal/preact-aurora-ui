@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/preact';
+import { render, screen } from '@testing-library/preact';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi } from 'vitest';
 import '@testing-library/jest-dom';
@@ -33,12 +33,13 @@ describe('TextField', () => {
     expect(input).toHaveValue('default value');
   });
 
-  it('calls onChange when value changes', () => {
+  it('calls onChange when value changes', async () => {
+    const user = userEvent.setup();
     const handleChange = vi.fn();
     render(<TextField onChange={handleChange} />);
 
     const input = screen.getByRole('textbox');
-    fireEvent.input(input, { target: { value: 'new value' } });
+    await user.type(input, 'new value');
 
     expect(handleChange).toHaveBeenCalled();
   });
@@ -124,42 +125,53 @@ describe('TextField', () => {
     expect(screen.getByRole('button', { name: 'Clear input' })).toBeInTheDocument();
   });
 
-  it('calls onClear when clear button is clicked', () => {
+  it('calls onClear when clear button is clicked', async () => {
+    const user = userEvent.setup();
     const handleClear = vi.fn();
     render(<TextField clearable value="test" onClear={handleClear} />);
 
     const clearButton = screen.getByRole('button', { name: 'Clear input' });
-    fireEvent.click(clearButton);
+    await user.click(clearButton);
 
     expect(handleClear).toHaveBeenCalled();
   });
 
-  it('applies variant classes', () => {
+  it('applies Tailwind and SCSS variant classes', () => {
     const { container: outlinedContainer } = render(<TextField variant="outlined" />);
-    expect((outlinedContainer.firstChild as HTMLElement)?.className).toContain(
-      'textField--outlined',
-    );
+    const outlinedElement = outlinedContainer.firstChild as HTMLElement;
+    
+    // Test Tailwind classes
+    expect(outlinedElement?.className).toContain('relative');
+    expect(outlinedElement?.className).toContain('flex');
+    expect(outlinedElement?.className).toContain('flex-col');
+    
+    // Test SCSS classes for complex theming
+    expect(outlinedElement?.className).toContain('textField--outlined');
 
     const { container: filledContainer } = render(<TextField variant="filled" />);
-    expect((filledContainer.firstChild as HTMLElement)?.className).toContain('textField--filled');
+    const filledElement = filledContainer.firstChild as HTMLElement;
+    expect(filledElement?.className).toContain('textField--filled');
 
     const { container: standardContainer } = render(<TextField variant="standard" />);
-    expect((standardContainer.firstChild as HTMLElement)?.className).toContain(
-      'textField--standard',
-    );
+    const standardElement = standardContainer.firstChild as HTMLElement;
+    expect(standardElement?.className).toContain('textField--standard');
+  });
   });
 
-  it('applies size classes', () => {
+  it('applies size and fullWidth classes with Tailwind', () => {
+    // Test size classes (SCSS for complex behavior)
     const { container: smallContainer } = render(<TextField size="small" />);
-    expect((smallContainer.firstChild as HTMLElement)?.className).toContain('textField--small');
+    const smallElement = smallContainer.firstChild as HTMLElement;
+    expect(smallElement?.className).toContain('textField--small');
 
     const { container: largeContainer } = render(<TextField size="large" />);
-    expect((largeContainer.firstChild as HTMLElement)?.className).toContain('textField--large');
-  });
-
-  it('applies fullWidth class', () => {
-    const { container } = render(<TextField fullWidth />);
-    expect((container.firstChild as HTMLElement)?.className).toContain('textField--fullWidth');
+    const largeElement = largeContainer.firstChild as HTMLElement;
+    expect(largeElement?.className).toContain('textField--large');
+    
+    // Test fullWidth class (Tailwind)
+    const { container: fullWidthContainer } = render(<TextField fullWidth />);
+    const fullWidthElement = fullWidthContainer.firstChild as HTMLElement;
+    expect(fullWidthElement?.className).toContain('w-full');
   });
 
   it('supports different input types', () => {
