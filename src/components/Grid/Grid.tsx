@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import type { JSX } from 'preact/jsx-runtime';
 
+import { cn } from '../../utils/classNames';
 import styles from './Grid.module.scss';
 
 export interface GridProps {
@@ -37,15 +38,23 @@ export function Grid({
   justify = 'start',
   align = 'stretch',
 }: GridProps) {
-  const classes = [
-    styles.grid,
-    responsive ? styles['grid--responsive'] : '',
-    styles[`grid--justify-${justify}`],
-    styles[`grid--align-${align}`],
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const classes = cn(
+    'grid w-full max-w-full min-w-0 gap-md box-border',
+    {
+      [`justify-${justify}`]: justify !== 'start',
+      [`items-${align}`]: align !== 'stretch',
+      'justify-between': justify === 'between',
+      'justify-around': justify === 'around',
+      'justify-center': justify === 'center',
+      'justify-end': justify === 'end',
+      'items-start': align === 'start',
+      'items-center': align === 'center',
+      'items-end': align === 'end',
+      'items-stretch': align === 'stretch',
+    },
+    responsive && styles['grid--responsive'], // Zachowuję responsive logic w SCSS
+    className
+  );
 
   const gridStyle: JSX.CSSProperties = {
     ...style,

@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import type { JSX } from 'preact/jsx-runtime';
 
+import { cn } from '../../utils/classNames';
 import { Menu } from '../Menu/Menu';
 import type { MenuItem } from '../Menu/Menu';
 import { ThemeToggle } from '../ThemeProvider/ThemeToggle';
@@ -108,22 +109,30 @@ export function Header({
       maxVisibleActions,
     });
 
-  const classes = [
-    styles.header,
+  const classes = cn(
+    // Base header styles
+    'relative flex items-center min-h-[56px] w-full',
+    'bg-md-surface text-md-on-surface px-md py-xs',
+    'shadow-md-1 font-system z-[1000] transition-all duration-200',
+    'border-b border-md-outline-variant',
+    'hover:shadow-md-2',
+    // Sticky behavior
+    sticky && 'sticky top-0 z-[1100]',
+    // Borderless variant
+    borderless && 'border-b-0',
+    // Center title
+    centerTitle && styles['header--center-title'], // Zachowuję complex CSS logic
+    // Scroll behaviors - zachowuję w SCSS (complex state management)
     styles[`header--variant-${variant}`],
-    styles[`header--elevation-${elevation}`],
+    styles[`header--elevation-${elevation}`], 
     styles[`header--scroll-${scrollBehavior}`],
-    sticky ? styles['header--sticky'] : '',
-    borderless ? styles['header--borderless'] : '',
-    centerTitle ? styles['header--center-title'] : '',
-    scrolled ? styles['header--scrolled'] : '',
-    hidden ? styles['header--hidden'] : '',
-    autoColorManagement && isDark ? styles['header--auto-dark'] : '',
-    autoColorManagement && !isDark ? styles['header--auto-light'] : '',
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ');
+    scrolled && styles['header--scrolled'],
+    hidden && styles['header--hidden'],
+    // Auto color management - zachowuję w SCSS
+    autoColorManagement && isDark && styles['header--auto-dark'],
+    autoColorManagement && !isDark && styles['header--auto-light'],
+    className
+  );
 
   const handleNavigationClick = () => {
     if (onNavigationClick) {

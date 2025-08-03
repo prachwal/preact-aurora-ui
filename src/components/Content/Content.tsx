@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import type { JSX } from 'preact/jsx-runtime';
 
+import { cn } from '../../utils/classNames';
 import styles from './Content.module.scss';
 
 export interface ContentProps {
@@ -37,19 +38,28 @@ export function Content({
   scrollable = true,
   variant = 'default',
 }: ContentProps) {
-  const paddingClass =
-    padding !== false ? `content--padding-${typeof padding === 'boolean' ? 'md' : padding}` : '';
-
-  const classes = [
-    styles.content,
+  const paddingValue = padding !== false ? (typeof padding === 'boolean' ? 'md' : padding) : 'none';
+  
+  const classes = cn(
+    // Base content styles
+    'relative w-full h-full box-border scrollbar-thin',
+    'bg-md-background text-md-on-background',
+    // Padding variants
+    {
+      'p-0': paddingValue === 'none',
+      'p-sm': paddingValue === 'sm',
+      'p-md': paddingValue === 'md',
+      'p-lg': paddingValue === 'lg',
+      'p-xl': paddingValue === 'xl',
+    },
+    // Centering
+    centered && 'mx-auto',
+    // Scrolling
+    !scrollable && 'overflow-hidden',
+    // Variant-specific styles - zachowuję w SCSS dla complex logic
     styles[`content--variant-${variant}`],
-    paddingClass ? styles[paddingClass] : '',
-    centered ? styles['content--centered'] : '',
-    !scrollable ? styles['content--no-scroll'] : '',
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ');
+    className
+  );
 
   const contentStyle = {
     ...style,

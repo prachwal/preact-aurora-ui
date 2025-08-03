@@ -250,9 +250,9 @@ $description-font-weight: var(--md-sys-typescale-body-medium-weight);
   }
 
   .stepper.vertical & {
-    left: calc(#{$step-indicator-size} / 2 - 1px);
-    top: calc(#{$step-indicator-size} + #{var(--space-sm)});
-    bottom: calc(-#{var(--space-lg)} + #{var(--space-sm)});
+    left: calc(40px / 2 - 1px);
+    top: calc(40px + var(--space-sm));
+    bottom: calc(-24px + var(--space-sm));
     width: 2px;
   }
 

@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import path from 'path';
 import preact from '@preact/preset-vite';
 import autoprefixer from 'autoprefixer';
+import tailwindcss from 'tailwindcss';
 import cssnano from 'cssnano';
 import postcssDiscardDuplicates from 'postcss-discard-duplicates';
 import postcssMergeRules from 'postcss-merge-rules';
@@ -27,6 +28,7 @@ export default defineConfig({
     },
     postcss: {
       plugins: [
+        tailwindcss(),
         autoprefixer(),
         ...(process.env.NODE_ENV === 'production'
           ? [
