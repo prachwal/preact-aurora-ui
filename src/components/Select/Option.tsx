@@ -1,5 +1,5 @@
 import type { OptionProps } from './types';
-import styles from './Select.module.scss';
+import { cn } from '../../utils/classNames';
 
 export const Option = ({
   option,
@@ -16,15 +16,14 @@ export const Option = ({
     }
   };
 
-  const optionClasses = [
-    styles.option,
-    selected && styles['option--selected'],
-    focused && styles['option--focused'],
-    option.disabled && styles['option--disabled'],
+  const optionClasses = cn(
+    'flex items-center px-md py-sm text-base text-md-on-surface cursor-pointer transition-all duration-200',
+    'hover:bg-md-surface-variant',
+    selected && 'bg-md-primary-container text-md-on-primary-container',
+    focused && 'bg-md-surface-variant',
+    option.disabled && 'opacity-60 cursor-not-allowed hover:bg-transparent',
     className,
-  ]
-    .filter(Boolean)
-    .join(' ');
+  );
 
   const content = render ? render(option) : option.label;
 
@@ -38,17 +37,18 @@ export const Option = ({
       data-value={option.value}
     >
       {multiple && (
-        <div className={styles.checkbox}>
+        <div className="mr-sm">
           <input
             type="checkbox"
             checked={selected}
             onChange={() => {}} // Handled by parent onClick
             tabIndex={-1}
             aria-hidden="true"
+            className="w-4 h-4 accent-md-primary"
           />
         </div>
       )}
-      <div className={styles.optionContent}>{content}</div>
+      <div className="flex-1">{content}</div>
     </div>
   );
 };

@@ -2,7 +2,6 @@ import { useId, useState } from 'preact/hooks';
 
 import { cn } from '../../utils/classNames';
 import type { SwitchProps } from './types';
-import styles from './Switch.module.scss';
 
 export function Switch({
   label,
@@ -48,11 +47,7 @@ export function Switch({
 
   const switchClasses = cn(
     'inline-flex items-start font-system text-base leading-normal cursor-pointer',
-    disabled && 'cursor-not-allowed',
-    // Size and color variants - zachowuję w SCSS (complex logic)
-    styles[`switch--${size}`],
-    styles[`switch--${color}`],
-    error && styles['switch--error'],
+    disabled && 'cursor-not-allowed opacity-60',
     className
   );
 
@@ -75,8 +70,8 @@ export function Switch({
     checked && 'bg-md-primary',
     // Disabled state
     disabled && 'bg-md-outline-variant cursor-not-allowed',
-    // Error state - zachowuję w SCSS
-    error && styles['track--error']
+    // Error state
+    error && 'bg-md-error border-md-error'
   );
 
   const thumbClasses = cn(
@@ -99,8 +94,8 @@ export function Switch({
     },
     // Disabled state
     disabled && 'bg-md-on-surface-variant',
-    // Error state - zachowuję w SCSS 
-    error && styles['thumb--error']
+    // Error state
+    error && 'bg-md-on-error'
   );
 
   const labelClasses = cn(

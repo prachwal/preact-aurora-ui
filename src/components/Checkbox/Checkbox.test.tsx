@@ -3,7 +3,6 @@ import { describe, it, expect, vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
 
 import { Checkbox } from './Checkbox';
-import styles from './Checkbox.module.scss';
 import '@testing-library/jest-dom';
 
 describe('Checkbox', () => {
@@ -115,21 +114,21 @@ describe('Checkbox', () => {
   it('applies size classes correctly', () => {
     const { rerender } = render(<Checkbox label="Test" size="small" />);
     let container = screen.getByRole('checkbox').parentElement?.parentElement;
-    expect(container).toHaveClass(styles['checkbox--small']);
+    expect(container).toHaveClass('text-sm');
 
     rerender(<Checkbox label="Test" size="large" />);
     container = screen.getByRole('checkbox').parentElement?.parentElement;
-    expect(container).toHaveClass(styles['checkbox--large']);
+    expect(container).toHaveClass('text-lg');
   });
 
   it('applies color classes correctly', () => {
-    const { rerender } = render(<Checkbox label="Test" color="secondary" />);
-    let container = screen.getByRole('checkbox').parentElement?.parentElement;
-    expect(container).toHaveClass(styles['checkbox--secondary']);
+    const { container } = render(<Checkbox label="Test" color="secondary" checked={true} />);
+    const checkboxIcon = container.querySelector('[class*="bg-md-secondary"]');
+    expect(checkboxIcon).toBeInTheDocument();
 
-    rerender(<Checkbox label="Test" color="error" />);
-    container = screen.getByRole('checkbox').parentElement?.parentElement;
-    expect(container).toHaveClass(styles['checkbox--error']);
+    const { container: errorContainer } = render(<Checkbox label="Test" color="error" checked={true} />);
+    const errorCheckboxIcon = errorContainer.querySelector('[class*="bg-md-error"]');
+    expect(errorCheckboxIcon).toBeInTheDocument();
   });
 
   it('handles focus events', async () => {

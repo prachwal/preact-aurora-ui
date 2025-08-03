@@ -6,7 +6,7 @@ import { useSelect } from './useSelect';
 import { Option } from './Option';
 import { OptionGroup } from './OptionGroup';
 import type { SelectProps, SelectRef } from './types';
-import styles from './Select.module.scss';
+import { cn } from '../../utils/classNames';
 
 export const Select = forwardRef<SelectRef, SelectProps>(
   (
@@ -112,7 +112,7 @@ export const Select = forwardRef<SelectRef, SelectProps>(
       }
 
       if (selectedOptions.length === 0) {
-        return <span className={styles.placeholder}>{placeholder}</span>;
+        return <span className="text-md-on-surface-variant">{placeholder}</span>;
       }
 
       if (multiple) {
@@ -128,13 +128,13 @@ export const Select = forwardRef<SelectRef, SelectProps>(
     const renderDropdownContent = (): ComponentChildren => {
       if (loading) {
         return (
-          <div className={styles.loading}>{renderLoading ? renderLoading() : 'Loading...'}</div>
+          <div className="p-md text-center text-md-on-surface-variant text-sm">{renderLoading ? renderLoading() : 'Loading...'}</div>
         );
       }
 
       if (filteredOptions.length === 0 && groups.length === 0) {
         return (
-          <div className={styles.empty}>{renderEmpty ? renderEmpty() : 'No options available'}</div>
+          <div className="p-md text-center text-md-on-surface-variant text-sm">{renderEmpty ? renderEmpty() : 'No options available'}</div>
         );
       }
 
@@ -165,49 +165,66 @@ export const Select = forwardRef<SelectRef, SelectProps>(
                   multiple={multiple}
                   render={renderOption}
                   onClick={() => handleSelect(option)}
-                  className={styles.option}
+                  className="flex items-center px-md py-sm text-base text-md-on-surface cursor-pointer transition-all duration-200 hover:bg-md-surface-variant data-[selected=true]:bg-md-primary-container data-[selected=true]:text-md-on-primary-container data-[focused=true]:bg-md-surface-variant disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-transparent"
                 />
               ))}
         </>
       );
     };
 
-    const selectClasses = [
-      styles.select,
-      styles[`select--${variant}`],
-      styles[`select--${size}`],
-      disabled && styles['select--disabled'],
-      error && styles['select--error'],
-      isOpen && styles['select--open'],
+    const selectClasses = cn(
+      'relative flex flex-col gap-xs font-sans',
+      variant === 'outlined' && 'bg-transparent',
+      variant === 'filled' && 'bg-md-surface',
+      size === 'small' && 'text-sm',
+      size === 'large' && 'text-lg',
+      disabled && 'opacity-60 pointer-events-none',
+      error && 'text-md-error',
+      isOpen && 'z-10',
       className,
-    ]
-      .filter(Boolean)
-      .join(' ');
+    );
 
-    const dropdownClasses = [styles.dropdown, isOpen && styles['dropdown--open']]
-      .filter(Boolean)
-      .join(' ');
+    const dropdownClasses = cn(
+      'absolute top-full left-0 right-0 z-[1000] bg-md-surface border border-md-outline-variant border-t-0 rounded-b shadow-md-2 max-h-[300px] overflow-y-auto',
+      isOpen ? 'block' : 'hidden',
+    );
 
     return (
       <div ref={selectRef} className={selectClasses} style={style} data-testid={testId}>
         {/* Label */}
         {label && (
-          <label className={styles.label}>
+          <label className="text-sm font-medium text-md-on-surface-variant transition-colors duration-200 data-[error=true]:text-md-error data-[focus=true]:text-md-primary">
             {label}
-            {required && <span className={styles.required}>*</span>}
+            {required && <span className="text-md-error ml-0.5">*</span>}
           </label>
         )}
 
         {/* Select Input */}
-        <div className={styles.control}>
-          <div className={styles.value}>
+        <div className={cn(
+          'relative flex items-center min-h-[56px] bg-md-surface border border-md-outline rounded cursor-pointer transition-all duration-200',
+          'hover:bg-md-surface-variant hover:border-md-outline-variant',
+          isOpen && 'border-md-primary rounded-b-none',
+          error && 'border-md-error',
+          variant === 'outlined' && 'bg-transparent',
+          variant === 'filled' && 'bg-md-surface border-0 border-b-2 border-md-outline rounded-t rounded-b-none hover:border-b-md-outline-variant focus-within:border-b-md-primary',
+          size === 'small' && 'min-h-[40px]',
+          size === 'large' && 'min-h-[64px]',
+        )}>
+          <div className={cn(
+            'flex-1 min-h-[24px] flex items-center',
+            size === 'small' ? 'px-sm py-xs' : size === 'large' ? 'px-lg py-md' : 'px-md py-sm',
+          )}>
             {searchable && isOpen ? (
               <input
                 ref={inputRef}
                 type="text"
                 value={searchValue}
                 placeholder={searchPlaceholder}
-                className={styles.searchInput}
+                className={cn(
+                  'w-full border-0 outline-0 bg-transparent text-base leading-base text-md-on-surface placeholder:text-md-on-surface-variant',
+                  size === 'small' && 'text-sm',
+                  size === 'large' && 'text-lg',
+                )}
                 onInput={(e) => handleSearch((e.target as HTMLInputElement).value)}
                 onKeyDown={handleInputKeyDown}
                 onFocus={handleFocus}
@@ -227,7 +244,11 @@ export const Select = forwardRef<SelectRef, SelectProps>(
                 />
                 <div
                   ref={inputRef}
-                  className={styles.display}
+                  className={cn(
+                    'w-full text-base leading-base text-md-on-surface outline-0 cursor-pointer',
+                    size === 'small' && 'text-sm',
+                    size === 'large' && 'text-lg',
+                  )}
                   tabIndex={disabled ? -1 : 0}
                   onKeyDown={handleInputKeyDown}
                   onFocus={handleFocus}
@@ -248,7 +269,7 @@ export const Select = forwardRef<SelectRef, SelectProps>(
           {clearable && selectedOptions.length > 0 && !disabled && (
             <button
               type="button"
-              className={styles.clearButton}
+              className="flex items-center justify-center w-6 h-6 mr-xs bg-transparent border-0 rounded-full cursor-pointer text-base text-md-on-surface-variant transition-all duration-200 hover:bg-md-surface-variant hover:text-md-on-surface"
               onClick={(e) => {
                 e.stopPropagation();
                 handleClear();
@@ -260,7 +281,10 @@ export const Select = forwardRef<SelectRef, SelectProps>(
           )}
 
           {/* Dropdown arrow */}
-          <div className={styles.arrow}>
+          <div className={cn(
+            'flex items-center justify-center w-6 h-6 mr-sm text-md-on-surface-variant transition-transform duration-200 pointer-events-none',
+            isOpen && 'rotate-180',
+          )}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
               <path d="M7.41 8.59L12 13.17L16.59 8.59L18 10L12 16L6 10L7.41 8.59Z" />
             </svg>
@@ -282,7 +306,7 @@ export const Select = forwardRef<SelectRef, SelectProps>(
 
         {/* Helper text or error */}
         {(helperText || error) && (
-          <div className={`${styles.hint} ${error ? styles['hint--error'] : ''}`}>
+          <div className={cn('text-sm', error ? 'text-md-error' : 'text-md-on-surface-variant')}>
             {error || helperText}
           </div>
         )}

@@ -3,7 +3,7 @@ import { cloneElement, isValidElement, toChildArray } from 'preact';
 import type { RadioGroupProps, RadioProps } from './types';
 import { useRadioGroup } from './useRadioGroup';
 import { Radio } from './Radio';
-import styles from './Radio.module.scss';
+import { cn } from '../../utils/classNames';
 
 export function RadioGroup({
   value,
@@ -28,25 +28,23 @@ export function RadioGroup({
     onChange,
   });
 
-  const groupClasses = [
-    styles.group,
-    styles[`group--${orientation}`],
-    disabled && styles['group--disabled'],
-    error && styles['group--error'],
+  const groupClasses = cn(
+    'flex flex-col gap-sm',
+    orientation === 'horizontal' && 'flex-row gap-md',
+    disabled && 'opacity-60',
     className,
-  ]
-    .filter(Boolean)
-    .join(' ');
+  );
 
-  const labelClasses = [
-    styles.groupLabel,
-    disabled && styles['groupLabel--disabled'],
-    error && styles['groupLabel--error'],
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const labelClasses = cn(
+    'text-sm font-medium text-md-on-surface-variant',
+    disabled && 'text-md-on-surface-variant',
+    error && 'text-md-error',
+  );
 
-  const helperClasses = [styles.helper, error && styles['helper--error']].filter(Boolean).join(' ');
+  const helperClasses = cn(
+    'text-sm mt-xs',
+    error ? 'text-md-error' : 'text-md-on-surface-variant',
+  );
 
   // Clone children and inject radio group props
   const radioChildren = toChildArray(children).map((child) => {
@@ -73,13 +71,15 @@ export function RadioGroup({
         <div className={labelClasses}>
           {label}
           {required && (
-            <span className={styles.required} aria-label="required">
+            <span className="text-md-error ml-0.5" aria-label="required">
               *
             </span>
           )}
         </div>
       )}
-      <div className={styles.options}>{radioChildren}</div>
+      <div className={cn('flex', orientation === 'horizontal' ? 'flex-row gap-md' : 'flex-col gap-sm')}>
+        {radioChildren}
+      </div>
       {helperText && <div className={helperClasses}>{helperText}</div>}
     </div>
   );

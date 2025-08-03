@@ -2,7 +2,7 @@ import { forwardRef } from 'preact/compat';
 import { useEffect, useRef, useState } from 'preact/hooks';
 
 import type { CheckboxProps } from './types';
-import styles from './Checkbox.module.scss';
+import { cn } from '../../utils/classNames';
 
 const CheckIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -90,35 +90,30 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>((props, ref)
   };
 
   // CSS classes
-  const checkboxClassName = [
-    styles.checkbox,
-    styles[`checkbox--${size}`],
-    styles[`checkbox--${color}`],
-    disabled ? styles['checkbox--disabled'] : '',
-    error ? styles['checkbox--error'] : '',
+  const checkboxClassName = cn(
+    'inline-block font-sans text-base leading-normal',
+    size === 'small' && 'text-sm',
+    size === 'large' && 'text-lg', 
+    disabled && 'opacity-60 cursor-not-allowed',
     className,
-  ]
-    .filter(Boolean)
-    .join(' ');
+  );
 
-  const labelClassName = [
-    styles.label,
-    disabled ? styles['label--disabled'] : '',
-    error ? styles['label--error'] : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const labelClassName = cn(
+    'text-md-on-surface cursor-pointer select-none',
+    disabled && 'text-md-on-surface-variant cursor-not-allowed',
+    error && 'text-md-error',
+  );
 
   const checkboxId = name || `checkbox-${Math.random().toString(36).substr(2, 9)}`;
 
   return (
     <div className={checkboxClassName}>
-      <div className={styles.checkboxWrapper}>
+      <div className="flex items-start gap-sm cursor-pointer">
         <input
           ref={inputRef}
           id={checkboxId}
           type="checkbox"
-          className={styles.input}
+          className="sr-only"
           checked={isControlled ? checked : internalChecked}
           disabled={disabled}
           name={name}
@@ -132,8 +127,29 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>((props, ref)
           {...otherProps}
         />
 
-        <div className={styles.checkboxIcon}>
-          <div className={styles.checkboxBackground}>
+        <div className="relative flex-shrink-0">
+          <div className={cn(
+            'flex items-center justify-center transition-all duration-200 rounded border-2',
+            size === 'small' ? 'w-4 h-4' : size === 'large' ? 'w-6 h-6' : 'w-5 h-5',
+            // Unchecked state
+            !indeterminate && !(isControlled ? checked : internalChecked) && [
+              'border-md-outline bg-transparent',
+              !disabled && 'hover:border-md-primary',
+            ],
+            // Checked/indeterminate state  
+            (indeterminate || (isControlled ? checked : internalChecked)) && [
+              color === 'primary' && 'bg-md-primary border-md-primary text-md-on-primary',
+              color === 'secondary' && 'bg-md-secondary border-md-secondary text-md-on-secondary', 
+              color === 'error' && 'bg-md-error border-md-error text-md-on-error',
+            ],
+            // Error state
+            error && !indeterminate && !(isControlled ? checked : internalChecked) && 'border-md-error',
+            // Disabled state
+            disabled && [
+              'border-md-outline-variant',
+              (indeterminate || (isControlled ? checked : internalChecked)) && 'bg-md-surface-variant text-md-on-surface-variant',
+            ],
+          )}>
             {indeterminate ? (
               <IndeterminateIcon />
             ) : (isControlled ? checked : internalChecked) ? (
@@ -145,7 +161,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>((props, ref)
         {label && (
           <label htmlFor={checkboxId} className={labelClassName}>
             {label}
-            {required && <span className={styles.required}>*</span>}
+            {required && <span className="text-md-error ml-0.5">*</span>}
           </label>
         )}
       </div>
@@ -153,7 +169,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>((props, ref)
       {helperText && (
         <div
           id={`${checkboxId}-helper`}
-          className={styles.helperText}
+          className={cn('text-sm mt-xs', error ? 'text-md-error' : 'text-md-on-surface-variant')}
           role={error ? 'alert' : undefined}
         >
           {helperText}

@@ -1,6 +1,6 @@
 import { Option } from './Option';
 import type { OptionGroupProps } from './types';
-import styles from './Select.module.scss';
+import { cn } from '../../utils/classNames';
 
 export const OptionGroup = ({
   group,
@@ -11,12 +11,12 @@ export const OptionGroup = ({
   onOptionClick,
   className,
 }: OptionGroupProps) => {
-  const groupClasses = [styles.optionGroup, className].filter(Boolean).join(' ');
+  const groupClasses = cn(className);
 
   return (
     <div className={groupClasses}>
-      <div className={styles.optionGroupLabel}>{group.label}</div>
-      <div className={styles.optionGroupOptions}>
+      <div className="px-md py-sm text-sm font-medium text-md-on-surface-variant bg-md-surface-variant border-b border-md-outline-variant">{group.label}</div>
+      <div>
         {group.options.map((option) => (
           <Option
             key={option.value}
@@ -26,7 +26,7 @@ export const OptionGroup = ({
             multiple={multiple}
             render={renderOption}
             onClick={() => onOptionClick?.(option)}
-            className={styles.option}
+            className="pl-lg"
           />
         ))}
       </div>
