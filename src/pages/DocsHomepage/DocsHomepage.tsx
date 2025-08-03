@@ -6,7 +6,6 @@ import { Switch } from '../../components/Switch';
 import { TextField } from '../../components/TextField';
 import { DocsLayout } from '../../components/DocsLayout';
 import { cn } from '../../utils/classNames';
-import styles from './DocsHomepage.module.scss';
 
 export interface StatsItem {
   number: string;
@@ -37,6 +36,7 @@ export interface DocsHomepageProps {
 
 /**
  * DocsHomepage – strona główna dokumentacji Aurora UI
+ * MIGRATED TO TAILWIND: Używa utility classes zamiast SCSS modules
  *
  * @param title - Główny tytuł strony
  * @param subtitle - Podtytuł strony
@@ -110,53 +110,48 @@ export function DocsHomepage({
       aria-label={ariaLabel}
       backgroundVariant="homepage"
     >
+      {/* Hero Section - Fully migrated to Tailwind */}
       <section className={cn(
         'text-center mb-3xl pt-2xl',
-        'animate-[heroFadeIn_1s_cubic-bezier(0.4,0,0.2,1)]',
-        styles.hero // Zachowuję dla animacji keyframes
+        'animate-[heroFadeIn_1s_cubic-bezier(0.4,0,0.2,1)]'
       )}>
         <h1 className={cn(
           'text-4xl font-bold mb-lg leading-tight',
-          'text-shadow-[2px_2px_4px_rgba(0,0,0,0.3)]',
-          styles.title // Zachowuję dla custom shadow
+          '[text-shadow:2px_2px_4px_rgba(0,0,0,0.3)]'
         )}>{title}</h1>
         <p className={cn(
-          'text-xl font-normal opacity-90 leading-relaxed m-0',
-          styles.subtitle
+          'text-xl font-normal opacity-90 leading-relaxed m-0'
         )}>{subtitle}</p>
       </section>
 
+      {/* Stats Section - Fully migrated to Tailwind */}
       {stats.length > 0 && (
         <section className={cn(
           'grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-lg mb-3xl',
-          'animate-[statsSlideIn_0.6s_cubic-bezier(0.4,0,0.2,1)_0.2s_both]',
-          styles.stats // Zachowuję dla animacji
+          'animate-[statsSlideIn_0.6s_cubic-bezier(0.4,0,0.2,1)_0.2s_both]'
         )}>
           {stats.map((stat, index) => (
             <div key={index} className={cn(
               'glass-morphism rounded-md p-xl text-center',
               'border border-white/30 shadow-[0_8px_32px_rgba(0,0,0,0.1)]',
               'transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]',
-              'hover:translate-y-[-4px] hover:shadow-[0_12px_40px_rgba(0,0,0,0.15)]',
-              styles.stat // Zachowuję dla dark theme
+              'hover:translate-y-[-4px] hover:shadow-[0_12px_40px_rgba(0,0,0,0.15)]'
             )}>
               <div className={cn(
-                'text-3xl font-bold mb-xs leading-none',
-                styles.statNumber
+                'text-3xl font-bold mb-xs leading-none'
               )}>{stat.number}</div>
               <div className={cn(
-                'text-sm opacity-80 uppercase tracking-wide font-medium',
-                styles.statLabel
+                'text-sm opacity-80 uppercase tracking-wide font-medium'
               )}>{stat.label}</div>
             </div>
           ))}
         </section>
       )}
 
+      {/* Cards Section - Fully migrated to Tailwind */}
       <section className={cn(
         'grid grid-cols-[repeat(auto-fit,minmax(350px,1fr))] gap-xl mb-3xl',
-        'animate-[cardsSlideIn_0.8s_cubic-bezier(0.4,0,0.2,1)_0.4s_both]',
-        styles.cards // Zachowuję dla animacji
+        'animate-[cardsSlideIn_0.8s_cubic-bezier(0.4,0,0.2,1)_0.4s_both]'
       )}>
         {cards.map((card, index) => (
           <div key={index} className={cn(
@@ -164,22 +159,18 @@ export function DocsHomepage({
             'border border-white/30 shadow-[0_8px_32px_rgba(0,0,0,0.1)]',
             'transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]',
             'hover:translate-y-[-8px] hover:shadow-[0_20px_60px_rgba(0,0,0,0.2)]',
-            'hover:border-white/50',
-            styles.card // Zachowuję dla dark theme i complex animations
+            'hover:border-white/50'
           )}>
             <h3 className={cn(
-              'text-xl font-semibold mb-md text-md-on-surface flex items-center gap-sm',
-              styles.cardTitle
+              'text-xl font-semibold mb-md text-md-on-surface flex items-center gap-sm'
             )}>
               {card.icon && <span className={cn(
-                'text-2xl',
-                styles.cardIcon
+                'text-2xl'
               )}>{card.icon}</span>}
               {card.title}
             </h3>
             <p className={cn(
-              'text-body-medium text-md-on-surface-variant leading-relaxed mb-lg flex-grow',
-              styles.cardDescription
+              'text-body-medium text-md-on-surface-variant leading-relaxed mb-lg flex-grow'
             )}>{card.description}</p>
             <Button
               href={card.link}
@@ -280,10 +271,10 @@ export function DocsHomepage({
 
       {children}
 
+      {/* Footer - Fully migrated to Tailwind */}
       <footer className={cn(
         'text-center pt-3xl mt-3xl border-t border-md-outline-variant',
-        'text-body-medium text-md-on-surface-variant',
-        styles.footer
+        'text-body-medium text-md-on-surface-variant'
       )}>
         <p className="m-0">{footerText}</p>
       </footer>

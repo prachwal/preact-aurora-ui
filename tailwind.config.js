@@ -31,6 +31,14 @@ export default {
         'md-on-error': 'var(--md-sys-color-on-error)',
         'md-error-container': 'var(--md-sys-color-error-container)',
         'md-on-error-container': 'var(--md-sys-color-on-error-container)',
+        // Surface container colors
+        'md-surface-dim': 'var(--md-sys-color-surface-dim)',
+        'md-surface-bright': 'var(--md-sys-color-surface-bright)',
+        'md-surface-container-lowest': 'var(--md-sys-color-surface-container-lowest)',
+        'md-surface-container-low': 'var(--md-sys-color-surface-container-low)',
+        'md-surface-container': 'var(--md-sys-color-surface-container)',
+        'md-surface-container-high': 'var(--md-sys-color-surface-container-high)',
+        'md-surface-container-highest': 'var(--md-sys-color-surface-container-highest)',
       },
       fontFamily: {
         'system': ['var(--font-family-base)', 'system-ui', 'sans-serif'],

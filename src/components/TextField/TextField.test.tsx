@@ -156,7 +156,6 @@ describe('TextField', () => {
     const standardElement = standardContainer.firstChild as HTMLElement;
     expect(standardElement?.className).toContain('textField--standard');
   });
-  });
 
   it('applies size and fullWidth classes with Tailwind', () => {
     // Test size classes (SCSS for complex behavior)

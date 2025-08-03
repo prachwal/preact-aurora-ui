@@ -1,3 +1,101 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Material Design 3 Color System - MUST PRESERVE FOR THEME SWITCHING */
+@import './components/styles/colors-extended.scss';
+
+@layer base {
+  /* Global box-sizing and scroll prevention */
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    @apply m-0 p-0 w-full h-full min-h-screen;
+    @apply bg-md-background text-md-on-background;
+    @apply font-system overflow-x-hidden overflow-y-auto;
+    max-width: 100vw;
+  }
+
+  #app {
+    @apply h-full min-h-screen flex;
+  }
+
+  /* Preserve Material Design 3 scroll behavior */
+  body {
+    font-family: var(--font-family-base);
+  }
+}
+
+@layer components {
+  /* Common component patterns extracted from SCSS */
+  .surface-container {
+    @apply bg-md-surface text-md-on-surface;
+  }
+  
+  .surface-container-low {
+    @apply bg-md-surface-container-low text-md-on-surface;
+  }
+  
+  .surface-container-high {
+    @apply bg-md-surface-container-high text-md-on-surface;
+  }
+}
+
+@layer utilities {
+  /* Custom utilities not covered by Tailwind */
+  .truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--md-sys-color-outline-variant) transparent;
+  }
+  
+  .glass-morphism {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* Component-specific animations preserved from SCSS */
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes statsSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes cardsSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
