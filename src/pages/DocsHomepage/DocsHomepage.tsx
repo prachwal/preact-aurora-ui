@@ -1,6 +1,8 @@
 import type { ComponentChildren } from 'preact';
 import type { JSX } from 'preact/jsx-runtime';
 
+import { Button } from '../../components/Button';
+import { Switch } from '../../components/Switch';
 import { DocsLayout } from '../../components/DocsLayout';
 import { cn } from '../../utils/classNames';
 import styles from './DocsHomepage.module.scss';
@@ -178,23 +180,41 @@ export function DocsHomepage({
               'text-body-medium text-md-on-surface-variant leading-relaxed mb-lg flex-grow',
               styles.cardDescription
             )}>{card.description}</p>
-            <a
+            <Button
               href={card.link}
-              className={cn(
-                'inline-flex items-center justify-center px-lg py-md',
-                'bg-md-primary text-md-on-primary rounded-md font-medium',
-                'transition-all duration-200 hover:bg-md-primary/90',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-primary',
-                'no-underline',
-                styles.btn // Zachowuję dla additional styling
-              )}
+              variant="filled"
+              size="medium"
               target={card.link.startsWith('http') ? '_blank' : undefined}
               rel={card.link.startsWith('http') ? 'noopener noreferrer' : undefined}
+              className="mt-auto" // Push button to bottom of card
             >
               {card.buttonText}
-            </a>
+            </Button>
           </div>
         ))}
+      </section>
+
+      {/* Demo section for Milestone 2 components */}
+      <section className={cn(
+        'mb-3xl p-lg bg-md-surface rounded-lg border border-md-outline'
+      )}>
+        <h2 className="text-title-large font-medium mb-lg text-md-on-surface">
+          🎯 Milestone 2: Form Components Demo
+        </h2>
+        <div className="flex flex-wrap gap-lg items-center">
+          <Button variant="filled" size="small">Small Button</Button>
+          <Button variant="filled" size="medium">Medium Button</Button>
+          <Button variant="filled" size="large">Large Button</Button>
+          <Button variant="outlined" size="medium">Outlined</Button>
+          <Button variant="text" size="medium">Text Button</Button>
+          <Button variant="filled" size="medium" loading>Loading...</Button>
+        </div>
+        <div className="flex flex-wrap gap-lg items-center mt-lg">
+          <Switch label="Small Switch" size="small" defaultChecked />
+          <Switch label="Medium Switch" size="medium" />
+          <Switch label="Large Switch" size="large" defaultChecked />
+          <Switch label="Disabled Switch" disabled />
+        </div>
       </section>
 
       {children}
